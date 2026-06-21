@@ -30,8 +30,8 @@ const TYPE_COLORS = [
 ]
 
 const TYPE_SYMBOLS = [
-	"\u2605", "\u25CF", "\u25A0", "\u2666", "\u2663", "\u2665",
-	"\u25B2", "\u25C6", "\u2B1F", "\u2B22", "\u2B21", "\u2B20"
+	"1", "2", "3", "4", "5", "6",
+	"7", "8", "9", "10", "11", "12"
 ]
 
 var _bg_style: StyleBoxFlat
@@ -53,9 +53,8 @@ func _ready():
 	_bg_style.shadow_size = 3
 	_bg_style.shadow_color = Color(0, 0, 0, 0.25)
 
-	if label:
+	if is_instance_valid(label):
 		label.add_theme_color_override("font_color", Color.WHITE)
-		label.add_theme_font_size_override("font_size", 22)
 
 	refresh_visual()
 
@@ -72,7 +71,7 @@ func refresh_visual():
 	_bg_style.bg_color = bg_color
 	add_theme_stylebox_override("panel", _bg_style)
 
-	if label:
+	if is_instance_valid(label):
 		label.text = TYPE_SYMBOLS[card_type % TYPE_SYMBOLS.size()]
 
 
