@@ -52,6 +52,7 @@ func _ready():
 	_bg_style.corner_radius_bottom_right = 8
 	_bg_style.shadow_size = 3
 	_bg_style.shadow_color = Color(0, 0, 0, 0.25)
+	add_theme_stylebox_override("panel", _bg_style)
 
 	if is_instance_valid(label):
 		label.add_theme_color_override("font_color", Color.WHITE)
@@ -68,8 +69,8 @@ func refresh_visual():
 	else:
 		modulate = Color(1, 1, 1, 1)
 
-	_bg_style.bg_color = bg_color
-	add_theme_stylebox_override("panel", _bg_style)
+	if is_instance_valid(_bg_style):
+		_bg_style.bg_color = bg_color
 
 	if is_instance_valid(label):
 		label.text = TYPE_SYMBOLS[card_type % TYPE_SYMBOLS.size()]
