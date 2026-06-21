@@ -14,13 +14,13 @@ const LAYER_DEFS_36 = [
 	{"rows": 2, "cols": 3},
 ]
 
-@onready var board: Control = $Board
-@onready var board_bg: ColorRect = $BoardBg
-@onready var slot_container: HBoxContainer = $SlotBar
-@onready var end_label: Label = $Overlay/EndLabel
-@onready var restart_btn: Button = $Overlay/RestartBtn
-@onready var info_label: Label = $InfoLabel
-@onready var overlay: ColorRect = $Overlay
+var board: Control
+var board_bg: ColorRect
+var slot_container: HBoxContainer
+var end_label: Label
+var restart_btn: Button
+var info_label: Label
+var overlay: ColorRect
 
 var _cards: Array[GameCard] = []
 var _slot_items: Array[GameCard] = []
@@ -30,9 +30,55 @@ var _game_over := false
 
 
 func _ready():
+	_build_ui()
 	_build_slots()
 	restart_btn.pressed.connect(_restart)
 	_restart()
+
+
+func _build_ui():
+	board_bg = ColorRect.new()
+	board_bg.name = "BoardBg"
+	board_bg.color = Color(0.15, 0.15, 0.2, 0.5)
+	add_child(board_bg)
+
+	board = Control.new()
+	board.name = "Board"
+	add_child(board)
+
+	slot_container = HBoxContainer.new()
+	slot_container.name = "SlotBar"
+	slot_container.alignment = BoxContainer.ALIGN_CENTER
+	slot_container.add_theme_constant_override("separation", 8)
+	add_child(slot_container)
+
+	overlay = ColorRect.new()
+	overlay.name = "Overlay"
+	overlay.color = Color(0, 0, 0, 0.5)
+	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	overlay.hide()
+	add_child(overlay)
+
+	end_label = Label.new()
+	end_label.name = "EndLabel"
+	end_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	end_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	end_label.add_theme_color_override("font_color", Color.WHITE)
+	end_label.add_theme_font_size_override("font_size", 48)
+	overlay.add_child(end_label)
+
+	restart_btn = Button.new()
+	restart_btn.name = "RestartBtn"
+	restart_btn.text = "Restart"
+	restart_btn.hide()
+	overlay.add_child(restart_btn)
+
+	info_label = Label.new()
+	info_label.name = "InfoLabel"
+	info_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	info_label.add_theme_color_override("font_color", Color(1, 1, 1, 0.6))
+	info_label.add_theme_font_size_override("font_size", 20)
+	add_child(info_label)
 
 
 func _restart():
@@ -57,7 +103,6 @@ func _build_slots():
 	for i in range(MAX_SLOTS):
 		var slot := ColorRect.new()
 		slot.custom_minimum_size = Vector2(56, 56)
-		slot.size = Vector2(56, 56)
 		slot.color = Color(1, 1, 1, 0.08)
 		slot_container.add_child(slot)
 		_slot_indicators.append(slot)
@@ -226,3 +271,20 @@ func _refresh_slots():
 			slot.color = color
 		else:
 			slot.color = Color(1, 1, 1, 0.08)
+
+
+func _process(delta):
+	# Keep overlay fullscreen
+	if overlay.visible:
+		overlay.size = size
+	# Position UI elements
+	var sw = size.x
+	var sh = size.y
+	slot_container.position = Vector2(40, sh - 90)
+	slot_container.size = Vector2(sw - 100, 60)
+	end_label.position = Vector2(sw/2 - 160, sh/2 - 60)
+	end_label.size = Vector2(320, 50)
+	restart_btn.position = Vector2(sw/2 - 80, sh/2 + 30)
+	restart_btn.size = Vector2(160, 50)
+	info_label.position = Vector2(sw/2 - 200, 40)
+	info_label.size = Vector2(400, 40)
