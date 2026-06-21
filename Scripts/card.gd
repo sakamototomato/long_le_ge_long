@@ -15,23 +15,23 @@ var is_collected: bool = false
 @onready var label: Label = $Label
 
 const TYPE_COLORS = [
-	Color(0.91, 0.26, 0.21),  # 0 - Red
-	Color(0.18, 0.55, 0.88),  # 1 - Blue
-	Color(0.15, 0.78, 0.39),  # 2 - Green
-	Color(0.96, 0.76, 0.05),  # 3 - Yellow
-	Color(0.61, 0.15, 0.69),  # 4 - Purple
-	Color(0.95, 0.58, 0.04),  # 5 - Orange
-	Color(0.07, 0.72, 0.60),  # 6 - Teal
-	Color(0.84, 0.15, 0.56),  # 7 - Pink
-	Color(0.28, 0.28, 0.84),  # 8 - Indigo
-	Color(0.80, 0.34, 0.34),  # 9 - Salmon
-	Color(0.24, 0.62, 0.24),  # 10 - Dark Green
-	Color(0.51, 0.32, 0.95),  # 11 - Violet
+	Color(0.91, 0.26, 0.21),
+	Color(0.18, 0.55, 0.88),
+	Color(0.15, 0.78, 0.39),
+	Color(0.96, 0.76, 0.05),
+	Color(0.61, 0.15, 0.69),
+	Color(0.95, 0.58, 0.04),
+	Color(0.07, 0.72, 0.60),
+	Color(0.84, 0.15, 0.56),
+	Color(0.28, 0.28, 0.84),
+	Color(0.80, 0.34, 0.34),
+	Color(0.24, 0.62, 0.24),
+	Color(0.51, 0.32, 0.95),
 ]
 
 const TYPE_SYMBOLS = [
-	"★", "●", "■", "♦", "♣", "♥",
-	"▲", "◆", "⬟", "⬢", "⬡", "⬠"
+	"\u2605", "\u25CF", "\u25A0", "\u2666", "\u2663", "\u2665",
+	"\u25B2", "\u25C6", "\u2B1F", "\u2B22", "\u2B21", "\u2B20"
 ]
 
 var _bg_style: StyleBoxFlat
@@ -51,8 +51,11 @@ func _ready():
 	_bg_style.corner_radius_bottom_left = 8
 	_bg_style.corner_radius_bottom_right = 8
 	_bg_style.shadow_size = 3
-	_bg_style.shadow_offset = Vector2(1, 2)
 	_bg_style.shadow_color = Color(0, 0, 0, 0.25)
+
+	if label:
+		label.add_theme_color_override("font_color", Color.WHITE)
+		label.add_theme_font_size_override("font_size", 22)
 
 	refresh_visual()
 
