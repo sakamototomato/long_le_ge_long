@@ -14,7 +14,6 @@ const LAYER_DEFS_36 = [
 	{"rows": 2, "cols": 3},
 ]
 
-var board: Control
 @onready var board: Control = $Board
 @onready var board_bg: ColorRect = $BoardBg
 @onready var slot_container: HBoxContainer = $SlotBar
@@ -57,9 +56,9 @@ func _restart():
 func _build_slots():
 	for i in range(MAX_SLOTS):
 		var slot := ColorRect.new()
-	slot.custom_minimum_size = Vector2(56, 56)
-	slot.size = Vector2(56, 56)
-	slot.color = Color(1, 1, 1, 0.08)
+		slot.custom_minimum_size = Vector2(56, 56)
+		slot.size = Vector2(56, 56)
+		slot.color = Color(1, 1, 1, 0.08)
 		slot_container.add_child(slot)
 		_slot_indicators.append(slot)
 
