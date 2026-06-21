@@ -1,0 +1,85 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/game.gd" id="1"]
+
+[node name="Game" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+size = Vector2(720, 1280)
+script = ExtResource("1")
+
+[node name="BoardBg" type="ColorRect" parent="."]
+color = Color(0.15, 0.15, 0.2, 0.5)
+
+[node name="Board" type="Control" parent="."]
+
+[node name="SlotBar" type="HBoxContainer" parent="."]
+layout_mode = 0
+anchors_preset = 8
+anchor_top = 1.0
+anchor_bottom = 1.0
+margin_left = 40
+margin_right = -60
+margin_top = -90
+margin_bottom = -30
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="Overlay" type="ColorRect" parent="."]
+layout_mode = 0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.5)
+mouse_filter = 2
+hide()
+
+[node name="EndLabel" type="Label" parent="Overlay"]
+layout_mode = 0
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -160
+margin_right = 160
+margin_top = -60
+margin_bottom = -10
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 48
+text = ""
+
+[node name="RestartBtn" type="Button" parent="Overlay"]
+layout_mode = 0
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -80
+margin_right = 80
+margin_top = 30
+margin_bottom = 80
+text = "Restart"
+theme_override_font_sizes/font_size = 20
+hide()
+
+[node name="InfoLabel" type="Label" parent="."]
+layout_mode = 0
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -200
+margin_right = 200
+margin_top = -500
+margin_bottom = -460
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 0.6)
+theme_override_font_sizes/font_size = 20
+text = ""
